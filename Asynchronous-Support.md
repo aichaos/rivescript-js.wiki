@@ -8,6 +8,8 @@ For the impatient:
 * In PR [#78](https://github.com/aichaos/rivescript-js/pull/78), async was added for object macros only, but these were a special case in RiveScript anyway and is probably the only part that *could* be made async at all. This caused other issues like [#111](https://github.com/aichaos/rivescript-js/pull/111), [#178](https://github.com/aichaos/rivescript-js/pull/178) and [#203](https://github.com/aichaos/rivescript-js/pull/203), and it has some limitations due to the separation of when macros are actually resolved vs. when all the other tags get processed.
 * Everything else `reply()` / `replyAsync()` does is very CPU driven (looping over lists, compiling regular expressions) and adding support for hooks to make user variables go through an external database adapter would do nothing but add latency in all cases, especially for triggers containing any tag that would need such a database lookup to resolve.
 
+**Note:** RiveScript.js v2.0.0 and onwards (since early 2019) now has full async/await support and the rest of this page just serves as a history lesson on the pain points and workarounds we used along the way.
+
 ## Table of Contents
 
 * [Examples of Async](#examples-of-async)
